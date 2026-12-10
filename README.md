@@ -25,10 +25,12 @@ The model is detected automatically from the ROM (see *Settings*).
 
 ## Installation
 
-1. Download the latest build artifact (`tamagotchi-pocket-SD`) from the repository's **Actions** tab, or build it yourself (see below).
-2. Copy `Cores/` and `Platforms/` to the root of the SD card. The core lives in `Cores/Gorek.TamagotchiColor/`; if you have an older build in `Cores/tamaemu.TamagotchiColor/`, delete that folder. Saves are kept, since they live in `/Saves/tamagotchi/common/`.
+1. Download the latest **`Gorek.TamagotchiColor_<version>_<date>.zip`** from the [**Releases**](../../releases/latest) page (under *Assets*).
+2. Unzip it and copy its `Assets`, `Cores` and `Platforms` folders to the root of the Pocket's SD card, merging them with the folders already there. On macOS, Finder replaces folders instead of merging them: copy the contents of each folder, or use an updater.
 3. Put your firmware dump (`.bin`, 4 or 8 MiB) in `/Assets/tamagotchi/common/`.
-4. Launch the core from the openFPGA menu and pick the ROM.
+4. On the Pocket: **openFPGA → Tamagotchi (Color)**, then pick the ROM.
+
+If you used an older build from `Cores/tamaemu.TamagotchiColor/`, delete that folder. Your saves are kept: they live in `/Saves/tamagotchi/common/`.
 
 Some dumps circulate as a ZIP renamed to `.bin` (the file starts with `PK`). Unzip it and use the ROM inside.
 
@@ -88,6 +90,10 @@ The project is a standard openFPGA core based on Analogue's core template.
 **With GitHub Actions (no local install):** the workflow in `.github/workflows/` compiles the core with Quartus Prime Lite 21.1 in Docker, runs the simulation tests and publishes the SD-card files as the `tamagotchi-pocket-SD` artifact. Synthesis and timing reports are pushed to the `reports` branch and the test log to `test-reports`. On a fork, enable Actions first (the **Actions** tab).
 
 **Locally:** open `src/fpga/ap_core.qpf` in Quartus Prime Lite (Cyclone V support), compile, then run `tools/package.sh` to bit-reverse the bitstream and build the SD-card zip.
+
+**Making a release:** on GitHub, open **Releases → Draft a new release**, create a tag such as `v0.5.2` and publish it. The workflow then builds the core (about 45 minutes), sets the version and date in `core.json` from the tag, and attaches `Gorek.TamagotchiColor_<version>_<date>.zip` to the release, ready to unzip onto an SD card.
+
+**Menu artwork:** `tools/make_images.py` regenerates the platform banner and the core icon (Pocket's 16-bit monochrome `.bin` format).
 
 ## Verification
 
