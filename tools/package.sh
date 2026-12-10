@@ -4,6 +4,8 @@ set -e
 cd "$(dirname "$0")/.."
 python3 tools/reverse_bitstream.py
 VER=$(python3 -c "import json;print(json.load(open('dist/Cores/Gorek.TamagotchiColor/core.json'))['core']['metadata']['version'])")
-rm -f "Gorek.TamagotchiColor_${VER}.zip"
-cd dist && zip -r "../Gorek.TamagotchiColor_${VER}.zip" Cores Platforms Assets -x '*/.keep'
-echo "done: Gorek.TamagotchiColor_${VER}.zip"
+ZIP="Gorek.TamagotchiColor_${VER}_$(date +%Y-%m-%d).zip"
+mkdir -p dist/Assets/tamagotchi/common
+rm -f "$ZIP"
+cd dist && zip -r "../$ZIP" Assets Cores Platforms -x '*/.keep'
+echo "done: $ZIP"
