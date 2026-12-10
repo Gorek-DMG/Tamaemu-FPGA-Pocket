@@ -1,6 +1,7 @@
 # Tamagotchi Color for Analogue Pocket
 
 **An unofficial Analogue Pocket port of [tamaemu](https://github.com/maragotchi/tamaemu) by maragotchi.**
+Pocket port by **Gorek**.
 
 This openFPGA core runs the colour Tamagotchi devices built around the Epson S1C33E07 microcontroller. It is a hardware translation of tamaemu: the CPU, memory map, flash, LCD controller and peripherals were rewritten in Verilog from tamaemu's C sources and verified against them, instruction by instruction and pixel by pixel. **All of the reverse-engineering work behind it is tamaemu's** and that of the people tamaemu builds on (see *Credits*). If you enjoy this core, go and star tamaemu.
 
@@ -25,7 +26,7 @@ The model is detected automatically from the ROM (see *Settings*).
 ## Installation
 
 1. Download the latest build artifact (`tamagotchi-pocket-SD`) from the repository's **Actions** tab, or build it yourself (see below).
-2. Copy `Cores/` and `Platforms/` to the root of the SD card.
+2. Copy `Cores/` and `Platforms/` to the root of the SD card. The core lives in `Cores/Gorek.TamagotchiColor/`; if you have an older build in `Cores/tamaemu.TamagotchiColor/`, delete that folder. Saves are kept, since they live in `/Saves/tamagotchi/common/`.
 3. Put your firmware dump (`.bin`, 4 or 8 MiB) in `/Assets/tamagotchi/common/`.
 4. Launch the core from the openFPGA menu and pick the ROM.
 
@@ -112,7 +113,7 @@ src/fpga/core/rtl/
   psram.sv                    cellular RAM controller by Adam Gastineau (agg23), MIT
 dist/                         core and platform definition files
 sim/                          tests
-tools/                        packaging and IR log analysis
+tools/                        packaging, menu images (make_images.py) and IR log analysis
 ```
 
 ## Credits
@@ -122,6 +123,7 @@ tools/                        packaging and IR log analysis
 - **[Adam Gastineau (agg23)](https://github.com/agg23)**: the PSRAM controller (`psram.sv`, MIT), and his openFPGA cores, which served as references for the save-state and data-slot handling.
 - **[Analogue](https://www.analogue.co/developer)**: the openFPGA core template and APF framework files in `src/fpga/apf`.
 - **[raetro](https://hub.docker.com/r/raetro/quartus)**: the Quartus Docker image used for CI builds.
+- **Gorek**: the Analogue Pocket port. The menu artwork (`tools/make_images.py`) is original.
 
 ## License
 
