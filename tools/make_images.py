@@ -161,20 +161,29 @@ def platform_image():
     return img
 
 
+def smile_mask():
+    """User's smile (eyes + grin) as a white-on-black L image, stray marks removed."""
+    sm = Image.open(SMILE).convert("RGBA")
+    bg = Image.new("RGBA", sm.size, (0, 0, 0, 255))
+    sm = Image.alpha_composite(bg, sm).convert("L").crop((0, 1, 73, 62))
+    sm = sm.point(lambda v: 0 if v < 70 else min(255, int((v - 70) * 1.6)))
+    return ImageChops.multiply(sm, keep_largest(sm, 3))
+
+
 def icon_image():
+    """Core icon (also used as the author avatar by the openFPGA Library): Gorek's smile."""
     N = 36
     big = Image.new("L", (N * SS, N * SS), 0)
     d = ImageDraw.Draw(big)
-    # egg outline
-    d.ellipse([5 * SS, 2 * SS, 31 * SS, 34 * SS], fill=225)
-    d.ellipse([8 * SS, 5 * SS, 28 * SS, 31 * SS], fill=20)
-    img = big.resize((N, N), Image.LANCZOS)
-    d = ImageDraw.Draw(img)
-    # "G" monogram (Gorek)
-    f = font(FONT_BOLD, 17)
-    tw = d.textlength("G", font=f)
-    d.text(((N - tw) / 2, 8), "G", font=f, fill=255)
-    return img
+    # white rounded frame, black screen
+    d.rounded_rectangle([1 * SS, 1 * SS, 35 * SS - 1, 35 * SS - 1], radius=7 * SS, fill=235)
+    d.rounded_rectangle([3 * SS, 3 * SS, 33 * SS - 1, 33 * SS - 1], radius=5 * SS, fill=0)
+    sm = smile_mask()
+    fit = 26 * SS
+    scale = fit / max(sm.size)
+    sm = sm.resize((int(sm.size[0] * scale), int(sm.size[1] * scale)), Image.LANCZOS)
+    big.paste(sm, ((N * SS - sm.size[0]) // 2, (N * SS - sm.size[1]) // 2))
+    return big.resize((N, N), Image.LANCZOS)
 
 
 def main():
