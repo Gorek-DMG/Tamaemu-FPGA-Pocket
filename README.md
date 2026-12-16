@@ -9,6 +9,19 @@ This project is not affiliated with or endorsed by maragotchi. Please report pro
 
 > **No firmware is included.** You must dump the firmware from a device you own.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/ps-room.png" width="192" alt="Tamagotchi P's"><br><sub>P's</sub></td>
+    <td align="center"><img src="docs/screenshots/idl-room.png" width="192" alt="Tamagotchi iD L, room"><br><sub>iD L (EN)</sub></td>
+    <td align="center"><img src="docs/screenshots/idl-night.png" width="192" alt="Tamagotchi iD L, night"><br><sub>iD L (EN)</sub></td>
+    <td align="center"><img src="docs/screenshots/4uplus-clock.png" width="192" alt="Tamagotchi 4U+, clock setup"><br><sub>4U+</sub></td>
+  </tr>
+</table>
+
+<sub>Frames rendered by tamaemu from the same firmware the core runs; the core matches tamaemu's output pixel for pixel.</sub>
+
 ## Supported devices
 
 | Device | Status |
