@@ -1,0 +1,15 @@
+== 1. CPU: Verilog vs tamaemu cpu.c on random code
+interrupts taken=382
+runs=5000 instructions compared=37312 mismatches=0
+== 2. SoC: synthetic firmware on Verilog SoC vs full tamaemu (P's, 4U+, iD Melody, iD memory maps)
+  Ps: SoC output identical to tamaemu
+  4U+: SoC output identical to tamaemu
+  iD-Melody: SoC output identical to tamaemu
+  iD: SoC output identical to tamaemu
+== 3. Bridge load / save unload / PSRAM
+tama_mem test done, errors=0
+== 4. IR: PHY pair (framing, pulse shape, echo, slow receiver, gating, log)
+IR tests: all passed
+== 5. IR: SoC firmware exchanging IrDA bytes with a peer (normal and immediate replies)
+SoC IrDA exchange: 8/8 replies received (159744 cycles, peer saw 8 bytes)
+SoC IrDA exchange: 8/8 replies received (81920 cycles, peer saw 8 bytes)
