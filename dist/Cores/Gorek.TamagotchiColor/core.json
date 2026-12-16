@@ -8,7 +8,7 @@
       "shortname": "TamagotchiColor",
       "description": "Colour Tamagotchi (Epson S1C33). Hardware port of tamaemu",
       "author": "Gorek",
-      "url": "https://github.com/maragotchi/tamaemu",
+      "url": "https://github.com/Gorek-DMG/Tamaemu-FPGA-Pocket",
       "version": "0.5.1",
       "date_release": "2026-11-04"
     },
